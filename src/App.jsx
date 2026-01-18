@@ -1,16 +1,16 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 const App = () => {
   const [weather, setWeather] = useState(null);
   const [error, setError] = useState(null);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
 
   const fetchWeather = async () => {
     //reset the error state
     setError(null);
     //reset the weather state
     setWeather(null);
-    setLoading(true);
+    //setLoading(true);
 
     try {
       // Make a network request to the Open-Meteo API for current weather in NYC
@@ -37,10 +37,17 @@ const App = () => {
     }
   };
 
+  // Automatically fetch weather data when the component mounts
+  useEffect(() => {
+    setTimeout(fetchWeather, 3000);
+    //fetchWeather();
+  }, []);
+  //fetchWeather();
+
   return (
     <div style={{ padding: "2rem", fontFamily: "Arial", textAlign: "center" }}>
       <h1>🌤️ Current Weather in New York City</h1>
-      <button
+      {/* <button
         onClick={fetchWeather}
         style={{
           padding: "10px,20px",
@@ -50,7 +57,7 @@ const App = () => {
         }}
       >
         Get Weather in New York
-      </button>
+      </button> */}
 
       {loading && <p>Loading...</p>}
 
